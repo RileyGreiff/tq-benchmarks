@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tq-benchmarks"
+version = "0.1.0"
+description = "Benchmark suite for KV cache compression methods (TurboQuant, INT4, INT8)"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7.0", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
