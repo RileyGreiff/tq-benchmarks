@@ -14,8 +14,22 @@ from tq_benchmarks.tasks.base import Needle
 
 
 def score_answer(model_answer: str, expected: str) -> bool:
-    """Score a single answer — True if expected substring is in the model output."""
-    return expected.lower().strip() in model_answer.lower().strip()
+    """Score a single answer — True if expected substring is in the model output.
+
+    Normalizes whitespace and punctuation before matching so that
+    tokenization artifacts (e.g. "550 6" for "5506") don't cause
+    false negatives.
+    """
+    answer = model_answer.lower().strip()
+    exp = expected.lower().strip()
+
+    if exp in answer:
+        return True
+
+    # Normalize: collapse whitespace and strip punctuation
+    answer_norm = re.sub(r"[\s.,;:!?'\"-]+", "", answer)
+    exp_norm = re.sub(r"[\s.,;:!?'\"-]+", "", exp)
+    return exp_norm in answer_norm
 
 
 @dataclass
